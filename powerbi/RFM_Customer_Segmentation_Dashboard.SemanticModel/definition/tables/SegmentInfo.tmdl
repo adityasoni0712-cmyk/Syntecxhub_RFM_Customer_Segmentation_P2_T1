@@ -1,0 +1,48 @@
+table SegmentInfo
+	lineageTag: ec5f4322-0254-4f16-9acd-5fd5063283e1
+
+	column Segment
+		dataType: string
+		lineageTag: 8cccdf85-5f47-456e-9dcb-9ca61ef1b628
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column SegmentGroup
+		dataType: string
+		lineageTag: b6164011-2297-4839-8296-eebc2d0589fd
+		summarizeBy: none
+		sourceColumn: SegmentGroup
+
+	column Description
+		dataType: string
+		lineageTag: 167cd7be-0a7a-49cf-8cd2-704a735158d4
+		summarizeBy: none
+		sourceColumn: Description
+
+	column MarketingAction
+		dataType: string
+		lineageTag: c3206913-758c-4cc7-a481-176051c97542
+		summarizeBy: none
+		sourceColumn: MarketingAction
+
+	column SegmentOrder
+		dataType: int64
+		lineageTag: ef0ce41e-4495-4d1c-8d42-6a4fb51accac
+		summarizeBy: none
+		sourceColumn: SegmentOrder
+
+	partition SegmentInfo = m
+		mode: import
+		source =
+				let
+				    // 1) LOAD: data is embedded in this file (compressed text), so no file path is needed
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Text.Combine({
+				        "fVVLc6Q2EL7zK1Rzxk6cd47eyWNTtV677K3chegBlUEiLWkm5Nfna8EAM97dg8uDkJrv1a0XanpysXyZ/v/JPg3lbxQM2yFa78oHza8UrWvuTX6eNz5yTVzsW90PWA3lOwpRmRSi74lD+eDx2PlRd0q7Wh11l3TV0bpDnVqvDkz/JBTrRjUkNq0OlLeTa3RD6mRjq0afWFWM5dty90wnzfX0IlePOMm+Yd2HUtG/pkvBHglrdLR0wppnPFjPFju1MRSCil45Osm5OpkYvgnER4s3t7vyrvggVa/ZPFOTOs1X6A142xAn/FvIQmHhc2DfX5J40NZF/M1nRE0VWwjftGpAce90Z/+jGh/o++Ss0Vn4zxCWD3ljdLByRnFWR3h8Vzx5AWaxmhkBZwlvT/Cx3O1XGgK3mdYVUBEL8dWCHA28qDMI7NFqWApDx4qAkSZk+OzuY+KYeJbhgos/HERJYDS+cXZiJB+yzki9I2Vjgu9sbQ8jBCHLZ8oo/X3xBCFtEAJnIh/hIvzdKGCumHlfbwBX8ANInIAQ0Stq9RHZgCe/OwOLxMEDKLTEW3NyrTCQkSJnInCw85xdcjHLBCjWHW3MdmU2146Bxw+FoF4cWLj8YTnEm2ihZpXGc8QmoIhXiJojzbaIEW9749FVfmmOE3XZGeoBU1oDUc+4RKQLwIv6BzwyDaTjEl4B/GNxX/kU1SevXjqiAapTHRAEl+qGyv1FS0BPWk7XEBhFhVCc3oTWn5yqyXTWCYmNxhmLxoiBgCPYvJA00TZBTDeb/QaDR9vGSYuLI6q2ARa6GFTm0SO0gkpn8FOa8lTwCYvn7+zKn4r3tiJ2U7xXX77G8oQ2QYwMTYU2BJ2PMykJNo4HQLQHdA8gg4310xTL53Skpe9hb0Ni8IbXSsIf1KDDxpfsnRhnBPUUSZD5uRDY6j7mxKPDvshCMlJPXbARVXiIR4o0S+gEh3wcO5l0uBgSALCx68Gjp7FkOh+oG8+m0LmtpiHnJcfjotDbKSHTocfeeu4hVAxpGDxHsPuluI/q2YbX8r2FZCy/rmcZS9BRaL5ZzJi1O89iz1+aa+uQMG1ih689ZgKb/gjJYLSHpannaZuLbi4e3/ul/xf62Dxbclv+Wuy1k6B8gFTqU0v9ho/8upHbkq5n2Tyz1ibJ4iwO2bAygx8Ylkdbk/r7rycV4V2cGF+O5CRvTFteUpjSJPCZXiFRR2+G8d23uCeRgbVd5PFzswB2Dh245xHmh2E7wmoKg4003c+bMO29k4sZtN1Npc3r2hNTHvhIY8aXcndEuUUkniK6DLELLfIdo+ua5eY30rTswm15d1f8Dw=="
+				    }), BinaryEncoding.Base64), Compression.Deflate), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    // 2) CLEAN: set the correct data type for every column
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Segment", type text}, {"SegmentGroup", type text}, {"Description", type text}, {"MarketingAction", type text}, {"SegmentOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

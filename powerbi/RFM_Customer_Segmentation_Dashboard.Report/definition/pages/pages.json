@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "pg1demographics00001",
+    "pg2segmentation00002",
+    "pg3customerdetails003",
+    "pg4segmentdescript004"
+  ],
+  "activePageName": "pg1demographics00001"
+}

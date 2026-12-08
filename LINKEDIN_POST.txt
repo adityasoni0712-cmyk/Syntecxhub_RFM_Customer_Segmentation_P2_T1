@@ -1,0 +1,17 @@
+Week 2 of my Data Analysis internship at @Syntecxhub is done! 🚀
+
+I built a Customer Segmentation project using RFM Analysis on 18,484 Adventure Works customers.
+
+What I did:
+✅ Cleaned and joined sales, customer and geography data
+✅ Scored every customer on Recency, Frequency and Monetary value
+✅ Grouped them into 11 segments (Champions, Loyal, At Risk, Lost...)
+✅ Visualised segments and recommended a marketing action for each
+
+Key insight: the top 20% of customers drive 66% of sales, and 'At Risk' + 'Cannot Lose Them' customers hold 38% of revenue - the biggest win-back opportunity.
+
+Tools: Python, pandas, matplotlib
+
+GitHub: <paste your repo link>
+
+#DataAnalysis #RFM #CustomerSegmentation #Python #Syntecxhub #Internship

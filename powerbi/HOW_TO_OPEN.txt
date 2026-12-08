@@ -1,0 +1,5 @@
+HOW TO OPEN THE POWER BI DASHBOARD
+1. Install Power BI Desktop. Turn on: File > Options > Preview features > "Power BI Project (.pbip) save option", then restart.
+2. Double-click RFM_Customer_Segmentation_Dashboard.pbip
+3. Click Refresh on the Home tab if the visuals are blank (data is embedded, no file path needed).
+Pages: Customer Demographics | Customer Segmentation | Customer Details | Segment Descriptions
